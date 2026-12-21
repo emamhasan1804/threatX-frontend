@@ -31,7 +31,7 @@ export default function Footer() {
               <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Home</a>
               <a href="#about" className="text-sm text-white/60 transition-colors hover:text-white">About</a>
               <a href="#portfolio" className="text-sm text-white/60 transition-colors hover:text-white">Portfolio</a>
-              <a href="#contact" className="text-sm text-white/60 transition-colors hover:text-white">Whatsapp</a>
+              <a href="https://wa.me/8801620779012" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Whatsapp</a>
               <a href="#faq" className="text-sm text-white/60 transition-colors hover:text-white">FAQ</a>
             </div>
           </div>
@@ -42,8 +42,8 @@ export default function Footer() {
             <div className="mt-6 flex flex-col gap-2">
               <a href="https://web.facebook.com/threatxbd" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Facebook</a>
               <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Telegram</a>
-              <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">YouTube</a>
-              <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">LinkedIn</a>
+              <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Imo</a>
+              <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Instagram</a>
             </div>
           </div>
 

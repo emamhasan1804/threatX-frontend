@@ -179,35 +179,32 @@ const pageStyles = String.raw`
       opacity: 0.7;
     }
 
-    .scroll-arrow {
-      position: relative;
-      width: 1.75rem;
-      height: 3rem;
-      animation: scrollBounce 1.8s ease-in-out infinite;
-    }
+   .scroll-arrow {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
 
-    .scroll-arrow::before {
-      position: absolute;
-      top: 0;
-      left: calc(50% - 1px);
-      width: 2px;
-      height: 2.45rem;
-      border-radius: 999px;
-      background: currentColor;
-      content: "";
-    }
+.scroll-arrow::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-right: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: translateX(-50%) rotate(45deg);
+}
 
-    .scroll-arrow::after {
-      position: absolute;
-      bottom: 0.12rem;
-      left: calc(50% - 0.52rem);
-      width: 1rem;
-      height: 1rem;
-      border-right: 2px solid currentColor;
-      border-bottom: 2px solid currentColor;
-      content: "";
-      transform: rotate(45deg);
-    }
+.scroll-indicator:hover .scroll-arrow {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 6px 25px rgba(0, 0, 0, 0.2),
+    0 0 20px rgba(255, 255, 255, 0.12);
+}
 
     @keyframes scrollBounce {
 
@@ -676,11 +673,11 @@ const pageMarkup = String.raw`
     </div>
 
     <div class="glass-nav__pill">
-      <a href="#home" class="active">Home</a>
+      <a href="" class="active">Home</a>
       <a href="#services">Services</a>
       <a href="#reviews">Reviews</a>
       <a href="#team">Our Team</a>
-      <a href="#contact">Contact</a>
+      <a href="https://wa.me/8801620779012" target="_blank" >Contact</a>
     </div>
 
   </nav>
