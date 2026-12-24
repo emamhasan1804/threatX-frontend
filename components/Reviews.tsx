@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ReviewForm from "./ReviewForm";
 
 // Covers both tagged (lowercase) and untagged (capitalised) Go fields
 interface ApiReview {
@@ -37,6 +38,7 @@ export default function Reviews() {
   const [reviews, setReviews] = useState<ApiReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     const fetchReviews = async () => {
@@ -56,7 +58,7 @@ export default function Reviews() {
     };
 
     fetchReviews();
-  }, []);
+  }, [version]);
 
   return (
     <section className="reviews-section" id="reviews">
@@ -65,6 +67,8 @@ export default function Reviews() {
         <h2>
           What clients <em>say</em>
         </h2>
+
+        <ReviewForm onAdded={() => setVersion((v) => v + 1)} />
 
         {loading ? (
           <div className="reviews-grid" role="status" aria-label="Loading reviews">
