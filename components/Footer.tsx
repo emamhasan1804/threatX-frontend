@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="flex w-[45%] flex-col items-start text-left md:w-[45%] lg:w-[15%]">
             <h3 className="text-sm font-medium text-white">Important Links</h3>
             <div className="mt-6 flex flex-col gap-2">
-              <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Home</a>
+              <a href="#mainContent" className="text-sm text-white/60 transition-colors hover:text-white">Home</a>
               <a href="#about" className="text-sm text-white/60 transition-colors hover:text-white">About</a>
               <a href="#portfolio" className="text-sm text-white/60 transition-colors hover:text-white">Portfolio</a>
               <a href="https://wa.me/8801620779012" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Whatsapp</a>

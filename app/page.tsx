@@ -2,6 +2,7 @@
 import Script from "next/script";
 import Services from "@/components/Services";
 import Footer from "@/components/Footer";
+import VisitTracker from "@/components/VisitTracker";
 
 export const metadata = {
   title: "ThreatX",
@@ -269,6 +270,7 @@ body {
   border-radius: 999px;
   white-space: nowrap;
   transition: background .25s ease, color .25s ease, transform .25s ease;
+  cursor: pointer;
 }
 
 .glass-nav__pill a:hover {
@@ -610,12 +612,18 @@ body {
   }
 }
 
-/* Standard arrow cursor */
+/* CURSOR */
 
 *,
 *::before,
 *::after {
-  cursor: default !important;
+  cursor: default;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: pointer;
 }
 `;
 
@@ -734,6 +742,8 @@ const pageMarkup = String.raw`
 export default function Page() {
   return (
     <>
+      <VisitTracker />
+
       <Script
         src="https://cdn.tailwindcss.com"
         strategy="beforeInteractive"
@@ -784,7 +794,6 @@ export default function Page() {
             navLinks.forEach((link) => {
               link.addEventListener("click", () => {
 
-                // External links should not change the active state.
                 if (link.target === "_blank") return;
 
                 navLinks.forEach((item) => {
