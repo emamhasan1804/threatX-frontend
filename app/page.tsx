@@ -715,7 +715,7 @@ const pageMarkup = String.raw`
       <span class="c-blue">Issues</span>
       with low cost &
       <span class="c-red">100%</span>
-      precesion
+      precision
     </h1>
 
   </div>
