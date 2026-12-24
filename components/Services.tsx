@@ -79,10 +79,40 @@ export default function Services() {
         </div>
 
         {loading ? (
-          <div className="services-message">
-            Loading services...
+  <div className="services-grid" role="status" aria-label="Loading services">
+    {Array.from({ length: 3 }, (_, i) => (
+      <article className="service-card skeleton" key={i} aria-hidden="true">
+        <div className="service-image shimmer" />
+
+        <div className="card-content">
+          {/* title and platform */}
+          <span className="shimmer line title" />
+          <span className="shimmer line platform" />
+
+          {/* description */}
+          <span className="shimmer line" />
+          <span className="shimmer line" />
+          <span className="shimmer line short" />
+
+          {/* stats */}
+          <div className="service-stats">
+            {[0, 1, 2].map((stat) => (
+              <div key={stat}>
+                <span className="shimmer line stat-value" />
+                <span className="shimmer line stat-label" />
+              </div>
+            ))}
           </div>
-        ) : services.length === 0 ? (
+
+          {/* button */}
+          <div className="card-bottom">
+            <span className="shimmer button" />
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+) : services.length === 0 ? (
           <div className="services-message">
             No services available.
           </div>
@@ -381,6 +411,72 @@ export default function Services() {
           color: #666;
           font-size: 15px;
         }
+          .service-card.skeleton:hover {
+  transform: none;
+  border-color: var(--line);
+  box-shadow: 0 12px 30px var(--glow);
+}
+
+.shimmer {
+  display: block;
+  background: linear-gradient(90deg, #ead9d2 25%, #f8efeb 50%, #ead9d2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.line {
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.line.title {
+  width: 70%;
+  height: 24px;
+}
+
+.line.platform {
+  width: 35%;
+  margin-bottom: 20px;
+}
+
+.line.short {
+  width: 60%;
+  margin-bottom: 24px;
+}
+
+.skeleton .service-stats div {
+  align-items: center;
+}
+
+.line.stat-value {
+  width: 60%;
+  height: 20px;
+  margin-bottom: 4px;
+}
+
+.line.stat-label {
+  width: 85%;
+  height: 10px;
+  margin-bottom: 0;
+}
+
+.button {
+  height: 42px;
+  border-radius: 999px;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
 
         @media (max-width: 1000px) {
           .services-grid {
