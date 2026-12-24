@@ -172,14 +172,7 @@ export default function Services() {
                     </div>
 
                     <div className="card-bottom">
-                      <a
-                        href={`/contact?service=${encodeURIComponent(
-                          service.title
-                        )}`}
-                      >
-                        Get {service.platform} support
-                        <span> ↗</span>
-                      </a>
+                      <a href="https://wa.me/8801620779012"> Get {service.platform} support <span> ↗</span> </a>
                     </div>
                   </div>
 
