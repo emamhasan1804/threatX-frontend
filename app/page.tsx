@@ -2,6 +2,7 @@
 import Script from "next/script";
 import Services from "@/components/Services";
 import Footer from "@/components/Footer";
+import Reviews from "@/components/Reviews";
 import VisitTracker from "@/components/VisitTracker";
 
 export const metadata = {
@@ -767,6 +768,7 @@ export default function Page() {
       <div dangerouslySetInnerHTML={{ __html: pageMarkup }} />
 
       <Services />
+      <Reviews />
       <Footer />
 
       <Script id="gate-motion" strategy="afterInteractive">
