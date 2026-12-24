@@ -41,9 +41,10 @@ export default function Footer() {
             <h3 className="text-sm font-medium text-white">Social Links</h3>
             <div className="mt-6 flex flex-col gap-2">
               <a href="https://web.facebook.com/threatxbd" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Facebook</a>
-              <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Telegram</a>
+              <a href="https://t.me/threatxbd" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Telegram</a>
               <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Imo</a>
               <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Instagram</a>
+              <a href="https://www.tiktok.com/@threatxbd0" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Tiktok</a>
             </div>
           </div>
 

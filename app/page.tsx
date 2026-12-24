@@ -1,4 +1,5 @@
 import Script from "next/script";
+import Services from "@/components/Services";
 import Footer from "@/components/Footer";
 
 export const metadata = {
@@ -673,9 +674,10 @@ const pageMarkup = String.raw`
     </div>
 
     <div class="glass-nav__pill">
-      <a href="" class="active">Home</a>
+      <a href="#" class="active">Home</a>
       <a href="#services">Services</a>
       <a href="#reviews">Reviews</a>
+      <a href="#reviews">Feed</a>
       <a href="#team">Our Team</a>
       <a href="https://wa.me/8801620779012" target="_blank" >Contact</a>
     </div>
@@ -872,6 +874,7 @@ export default function Page() {
       />
       <style dangerouslySetInnerHTML={{ __html: pageStyles }} />
       <div dangerouslySetInnerHTML={{ __html: pageMarkup }} />
+      <Services />
       <Footer />
       <Script id="gate-motion" strategy="afterInteractive">
         {`
