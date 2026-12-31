@@ -1,6 +1,8 @@
 export default function sitemap() {
+  const site = "https://threatxbd.vercel.app";
+
   return [
-    { url: "https://yourdomain.com" },
-    { url: "https://yourdomain.com/en/facebook-appeal-pending" },
+    { url: site },
+    { url: `${site}/en/facebook-appeal-pending` },
   ];
 }
