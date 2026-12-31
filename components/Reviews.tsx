@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ReviewForm from "./ReviewForm";
+import ReviewCard from "./ReviewCard";
 
 // Covers both tagged (lowercase) and untagged (capitalised) Go fields
 interface ApiReview {
@@ -39,6 +40,21 @@ export default function Reviews() {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [version, setVersion] = useState(0);
+  const [page, setPage] = useState(0);
+  const [columns, setColumns] = useState(3);
+
+  // matches the grid breakpoints in the CSS below
+  useEffect(() => {
+    const update = () =>
+      setColumns(window.innerWidth <= 650 ? 1 : window.innerWidth <= 1000 ? 2 : 3);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const perPage = columns * 3; // 3 rows
+  const totalPages = Math.max(1, Math.ceil(reviews.length / perPage));
+  const current = Math.min(page, totalPages - 1);
 
   useEffect(() => {
     const fetchReviews = async () => {
@@ -68,7 +84,10 @@ export default function Reviews() {
           What clients <em>say</em>
         </h2>
 
-        <ReviewForm onAdded={() => setVersion((v) => v + 1)} />
+        <ReviewForm onAdded={() => {
+          setPage(0); // show the newest review
+          setVersion((v) => v + 1);
+        }} />
 
         {loading ? (
           <div className="reviews-grid" role="status" aria-label="Loading reviews">
@@ -86,24 +105,45 @@ export default function Reviews() {
           <p className="message">No reviews yet.</p>
         ) : (
           <div className="reviews-grid">
-            {reviews.map((item, index) => {
+            {reviews.slice(current * perPage, (current + 1) * perPage).map((item, index) => {
               const name = item.name ?? item.Name ?? "Anonymous";
               const rating = item.rating ?? item.Rating ?? 0;
 
               return (
-                <article className="review-card" key={item.id ?? item.ID ?? index}>
-                  <div>
-                    <div className="top">
-                      <strong>{name}</strong>
-                      <span>{rating}/5</span>
-                    </div>
-                    <small>{formatDate(item.date ?? item.time ?? item.Time)}</small>
-                  </div>
-                  <p className="text">{item.review ?? item.Review}</p>
-                </article>
+                <ReviewCard
+                  key={item.id ?? item.ID ?? `${current}-${index}`}
+                  name={name}
+                  rating={rating}
+                  date={formatDate(item.date ?? item.time ?? item.Time)}
+                  text={item.review ?? item.Review ?? ""}
+                />
               );
             })}
           </div>
+        )}
+
+        {totalPages > 1 && (
+          <nav className="pager" aria-label="Review pages">
+            <button
+              type="button"
+              aria-label="Previous page"
+              disabled={current === 0}
+              onClick={() => setPage(current - 1)}
+            >
+              ←
+            </button>
+            <span>
+              {current + 1} / {totalPages}
+            </span>
+            <button
+              type="button"
+              aria-label="Next page"
+              disabled={current === totalPages - 1}
+              onClick={() => setPage(current + 1)}
+            >
+              →
+            </button>
+          </nav>
         )}
       </div>
 
@@ -135,38 +175,18 @@ export default function Reviews() {
         }
         .reviews-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 25px;
         }
         .review-card {
           display: flex;
           flex-direction: column;
           gap: 14px;
+          height: 240px;
           padding: 18px;
           background: #fff;
           border-radius: 14px;
           box-shadow: 0 8px 24px rgba(140, 62, 55, 0.12);
-        }
-        .top {
-          display: flex;
-          justify-content: space-between;
-          gap: 12px;
-          color: #050505;
-        }
-        .top span {
-          color: #a8423f;
-          font-weight: 700;
-          white-space: nowrap;
-        }
-        .text {
-          margin: 0;
-          font-size: 19px;
-          line-height: 1.45;
-          color: #050505;
-          overflow-wrap: anywhere;
-        }
-        small {
-          color: #65676b;
         }
         .message {
           color: #75625d;
@@ -196,6 +216,38 @@ export default function Reviews() {
           .bone {
             animation: none;
           }
+        }
+        @media (max-width: 1000px) {
+          .reviews-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 650px) {
+          .reviews-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+        }
+        .pager {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 18px;
+          margin-top: 32px;
+          color: #4f4542;
+        }
+        .pager button {
+          width: 46px;
+          height: 46px;
+          border: 0;
+          border-radius: 50%;
+          background: #b64542;
+          color: #fff;
+          font-size: 20px;
+          cursor: pointer;
+        }
+        .pager button:disabled {
+          opacity: 0.35;
+          cursor: default;
         }
       `}</style>
     </section>

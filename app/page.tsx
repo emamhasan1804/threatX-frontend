@@ -626,7 +626,47 @@ button,
 [role="button"] {
   cursor: pointer;
 }
+  .wwd-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 1250px;
+}
+
+.wwd-row .wwd { width: 100%; }
+
+.wwd-row .wwd__heading { font-size: clamp(2rem, 4.5vw, 4rem); }
+
+.wwd-videos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wwd-videos iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(140, 62, 55, 0.18);
+}
+
+@media (max-width: 900px) {
+  .wwd-row { grid-template-columns: 1fr; gap: 28px; }
+}
 `;
+
+const videos = ["1RZR_1WLrhyY5YXm55zI65GEkyxUYF0pb"];
+
+const videoFrames = videos
+  .map(
+    (id) => `<iframe src="https://drive.google.com/file/d/${id}/preview"
+      title="ThreatX video" loading="lazy"
+      allow="autoplay; fullscreen" allowfullscreen></iframe>`
+  )
+  .join("");
 
 const pageMarkup = String.raw`
 <nav class="glass-nav" id="glassNav">
@@ -712,6 +752,7 @@ const pageMarkup = String.raw`
 </section>
 
 <section class="main-content" id="mainContent">
+<div class="wwd-row">
 
   <div class="wwd">
 
@@ -728,6 +769,8 @@ const pageMarkup = String.raw`
     </h1>
 
   </div>
+    <div class="wwd-videos">${videoFrames}</div>
+</div>
 
   <div class="social-links" aria-label="Platforms we support">
     <img src="facebook.png" alt="facebook logo">
