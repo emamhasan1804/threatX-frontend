@@ -1,3 +1,5 @@
+import GuidePage from "@/components/GuidePage";
+
 export const metadata = {
   title: "Facebook Appeal Pending? What to Do | ThreatX",
   description:
@@ -7,58 +9,31 @@ export const metadata = {
   },
 };
 
+const image =
+  "https://drive.google.com/thumbnail?id=1KPvQOQ61L9lOJbqSx7XIuS-c42dwKEIt&sz=w1200";
+
+const sections = [
+  {
+    heading: "What it means",
+    text: "Your appeal is awaiting Facebook's decision. If you have already submitted an appeal, you should wait for Facebook to review it. While your account is suspended, you cannot access it, and other people cannot see your profile.",
+  },
+  {
+    heading: "What to avoid",
+    points: [
+      "If the appeal window opens again, do not submit another appeal on your own.",
+      "You may have only one chance left. Submitting another appeal without proper guidance could put your account at further risk.",
+      "Never pay anyone in advance to recover your account.",
+    ],
+  },
+];
+
 export default function Page() {
   return (
-    <main
-      style={{ maxWidth: 720, margin: "auto", padding: "48px 20px", lineHeight: 1.75 }}
-    >
-      <h1>Facebook appeal pending: what to do</h1>
-
-      <h2>What it means</h2>
-      <p>
-        Your appeal is waiting for Facebook’s decision. Review time varies, so
-        nobody can honestly promise a date. While your account is suspended, you
-        can’t use it and other people can’t see it.
-      </p>
-
-      <h2>Steps to try</h2>
-      <ol>
-        <li>Check your email and spam folder for messages about your account.</li>
-        <li>
-          Log in at facebook.com and read the notice. Complete any step it asks
-          for.
-        </li>
-        <li>
-          If you haven’t submitted an appeal yet, do it before the deadline in
-          your notice. It is generally 180 days, but it can vary by region.
-        </li>
-        <li>Save screenshots of the notice, the dates and any emails.</li>
-      </ol>
-
-      <h2>What to avoid</h2>
-      <ul>
-        <li>Never share your password or login codes with anyone.</li>
-        <li>Don’t trust anyone who guarantees recovery.</li>
-        <li>
-          Don’t send fake documents. Only use the official Facebook website or
-          app to verify your identity.
-        </li>
-      </ul>
-
-      <h2>If the appeal is rejected</h2>
-      <p>
-        Facebook may permanently disable the account, and you may not be able to
-        request another review.
-      </p>
-
-      <h2>Need help?</h2>
-      <p>
-        ThreatX can help you understand your notice and your options. We are an
-        independent service, not affiliated with Facebook or Meta, and we can’t
-        guarantee that an account will be restored.
-      </p>
-      <a href="https://wa.me/8801620779012">Get help from us</a>
-      <a href="/en/facebook-appeal-pending">Facebook appeal pending? Read this</a>
-    </main>
+    <GuidePage
+      title="Facebook appeal pending:"
+      highlight="what to do"
+      image={image}
+      sections={sections}
+    />
   );
 }

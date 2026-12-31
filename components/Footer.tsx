@@ -1,3 +1,49 @@
+const linkClass = "text-sm text-white/60 transition-colors hover:text-white";
+
+const importantLinks = [
+  { label: "Appeal Pending", href: "/en/facebook-appeal-pending" },
+  { label: "Account Suspended", href: "/en/facebook-account-suspended" },
+  { label: "Account Disabled", href: "/en/facebook-account-disabled" },
+  { label: "Account Locked", href: "/en/facebook-account-locked" },
+  { label: "Whatsapp", href: "https://wa.me/8801620779012" },
+];
+
+const socialLinks = [
+  { label: "Facebook", href: "https://web.facebook.com/threatxbd" },
+  { label: "Telegram", href: "https://t.me/threatxbd" },
+  { label: "Tiktok", href: "https://www.tiktok.com/@threatxbd0" },
+];
+
+function LinkColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: { label: string; href: string }[];
+}) {
+  return (
+    <div className="flex w-[45%] flex-col items-start text-left lg:w-[15%]">
+      <h3 className="text-sm font-medium text-white">{title}</h3>
+      <div className="mt-6 flex flex-col gap-2">
+        {links.map((link) => {
+          const external = link.href.startsWith("http");
+          return (
+            <a
+              key={link.label}
+              href={link.href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              className={linkClass}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="flex w-full flex-col justify-end overflow-hidden bg-black px-4 pt-20 sm:px-6 lg:px-8">
@@ -6,11 +52,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="flex w-full flex-col items-start text-left md:w-[45%] lg:w-[35%]">
             <div className="flex h-10 items-center gap-[10px]">
-              <img
-                src="/logo.jpg"
-                alt="ThreatX Logo"
-                className="h-10 w-10 object-contain"
-              />
+              <img src="/logo.jpg" alt="ThreatX Logo" className="h-10 w-10 object-contain" />
               <span className="font-['Geist',sans-serif] text-2xl font-bold text-white">
                 ThreatX
               </span>
@@ -24,29 +66,8 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Important links */}
-          <div className="flex w-[45%] flex-col items-start text-left md:w-[45%] lg:w-[15%]">
-            <h3 className="text-sm font-medium text-white">Important Links</h3>
-            <div className="mt-6 flex flex-col gap-2">
-              <a href="#mainContent" className="text-sm text-white/60 transition-colors hover:text-white">Home</a>
-              <a href="#about" className="text-sm text-white/60 transition-colors hover:text-white">About</a>
-              <a href="#portfolio" className="text-sm text-white/60 transition-colors hover:text-white">Portfolio</a>
-              <a href="https://wa.me/8801620779012" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Whatsapp</a>
-              <a href="#faq" className="text-sm text-white/60 transition-colors hover:text-white">FAQ</a>
-            </div>
-          </div>
-
-          {/* Social links */}
-          <div className="flex w-[45%] flex-col items-start text-left md:w-[45%] lg:w-[15%]">
-            <h3 className="text-sm font-medium text-white">Social Links</h3>
-            <div className="mt-6 flex flex-col gap-2">
-              <a href="https://web.facebook.com/threatxbd" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Facebook</a>
-              <a href="https://t.me/threatxbd" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Telegram</a>
-              <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Imo</a>
-              <a href="#" className="text-sm text-white/60 transition-colors hover:text-white">Instagram</a>
-              <a href="https://www.tiktok.com/@threatxbd0" target="_blank" className="text-sm text-white/60 transition-colors hover:text-white">Tiktok</a>
-            </div>
-          </div>
+          <LinkColumn title="Important Links" links={importantLinks} />
+          <LinkColumn title="Social Links" links={socialLinks} />
 
           {/* Newsletter */}
           <div className="mt-4 flex w-full flex-col items-start text-left md:mt-0 md:w-[45%] lg:w-[25%]">
@@ -57,12 +78,11 @@ export default function Footer() {
                 type="email"
                 placeholder="Enter your email.."
                 aria-label="Email address"
-                required
-                className="h-full w-full bg-transparent pl-6 text-sm text-white outline-none placeholder:text-xs placeholder:text-white/60"
+                className="h-full w-full min-w-0 bg-transparent pl-6 text-sm text-white outline-none placeholder:text-xs placeholder:text-white/60"
               />
               <button
                 type="button"
-                className="mr-1.5 h-10 w-56 shrink-0 rounded-full bg-gradient-to-b from-[#5623D8] to-[#7B53E2] text-sm text-white transition hover:opacity-90 active:scale-95 focus:outline-none"
+                className="mr-1.5 h-10 shrink-0 rounded-full bg-gradient-to-b from-[#5623D8] to-[#7B53E2] px-5 text-sm text-white transition hover:opacity-90 focus-visible:ring-2 focus-visible:ring-white active:scale-95"
               >
                 Subscribe
               </button>
@@ -72,23 +92,16 @@ export default function Footer() {
 
         <div className="mb-4 mt-16 h-0.5 w-full bg-gradient-to-r from-transparent via-[#24212D] to-transparent" />
 
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-4 sm:flex-row">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-4">
           <p className="text-xs text-white/60">© 2026 ThreatX</p>
-
-          <div className="flex items-center gap-6 text-right">
-            <a
-              href="https://www.facebook.com/mdemamhasan.himu"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-white/60 transition-colors hover:text-white"
-            >
-              Developed by Emam Hasan
-            </a>
-            <div className="h-4 w-px bg-white/20" />
-            <a href="#" className="text-xs text-white/60 transition-colors hover:text-white">
-              Privacy Policy
-            </a>
-          </div>
+          <a
+            href="https://www.facebook.com/mdemamhasan.himu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-white/60 transition-colors hover:text-white"
+          >
+            Developed by Emam Hasan
+          </a>
         </div>
 
         <div className="mt-6 flex w-full justify-center md:mb-[-0.5%] md:mt-12">
